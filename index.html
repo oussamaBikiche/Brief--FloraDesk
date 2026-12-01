@@ -59,7 +59,7 @@
                 <div id="valeur_total-cart" class="bg-white rounded-2xl px-6 border mt-6 ">
                     <p class="pt-3 text-[#65766A] text-[13px]">Valeur totale (DH)</p>
                     <span class="flex flex-row">
-                        <p id="plants-quantity" class="font-bold text-[26px] ">14666</p>
+                        <p id="plants-valeur" class="font-bold text-[26px] ">14666</p>
                         <p class="px-6 mt-6 text-[12px] text-[#65766A] "> valeur de votre inventaire</p>
                     </span>
                 </div>
@@ -144,7 +144,7 @@
                 </div>
         </section>
 
-        <section id="inventaire" class="mt-9 flex flex-row">
+        <section id="inventaire" class="mt-9 flex flex-row ">
             <div class="flex flex-col">
                 <div class=" ">
                     <span class=" ">
@@ -174,9 +174,9 @@
                 </div>
 
 
-                <div id="plants-carte" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
-                    <div class=" border border-white-300 ">
-                        <span id="img-carte"><img src="logo/Photo · Monstera deliciosa.png"></span>
+                <div id="plants-carte" class="">
+                    <div id="plant-cart" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6 border border-white-300 ">
+                 <!--       <span id="img-carte"><img src="logo/Photo · Monstera deliciosa.png"></span>
                         <p id="plant-categorie" class=""> PLANTE D’INTÉRIEUR</p>
                         <p id="plant-name" class="font-bold"> Monstera deliciosa</p>
                         <p id=" " class=""> Lumière indirecte</p>
@@ -184,10 +184,10 @@
                             <p id="plant-price" class="font-bold"> 12 DH</p>
                             <p id="quantity-plant-stock" class="ml-40 font-bold"> 22</p>
                         </span>
-                        <span class="flex flex-row gap-28">
+                        <span class="flex flex-row ">
                             <button class=" ">modifier</button>
                             <button class=" "> supprimer</button>
-                        </span>
+                        </span>-->
                     </div>
 
 
@@ -196,7 +196,7 @@
 
             </div>
 
-            <div class="bg-white  flex flex-col gap-4 p-5">
+            <div class="h-full w-30 bg-white  flex flex-col gap-4 p-5  mt-40">
                 <span class="">
                 <p class="font-bold text-[19px] ">Nouvelle plante</p>
                 <p class="text-[12px] text-[#65766A]">Un nouveau départ dans votre pépinière.</p>
@@ -241,6 +241,9 @@
 
         </section>
     </main>
+
+
+      <script src="js/app.js"></script>
 </body>
 
 </html>
