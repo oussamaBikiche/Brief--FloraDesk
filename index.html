@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <header class="flex justify-between items-center bg-white px-28 pt-6 ">
+        <div class="flex flex-row  gap-3 "><span><img src="logo/Emblème botanique.png" alt="logo"></span>
+            <span class="flex flex-col ">
+                <h1 class="font-bold text-[15px] ">FloraDesk</h1>
+                <p class="text-[#65766A] text-[13px]"> Gestion de Pépinière & Météo Agricole
+            </span>
+        </div>
+        <div class="flex flex-row  gap-3 items-center mr-28 "> <span class=""><img src="logo/grid.png"
+                    alt="dashboard_logo"></span>
+            <p class="">Tableau de bord</p>
+        </div>
+        <div class="flex flex-row gap-2 items-center"> <span><img src="logo/pin.png" alt="pin_logo"></span><span
+                class="">
+                <p class="">Pépinière Al Wafa</p>
+                <p class="">Youssoufia, Maroc</p>
+            </span></div>
+    </header>
+    <main class=" bg-[#EDF2E9] items-center  px-28 pt-8">
+        <section id="KPI-section">
+            <div class="flex flex-col ">
+                <h3 class="font-bold text-[20px]">Votre pépinière, en un regard.</h3>
+                <p class="text-[13px] text-[#65766A]">Cultivez sereinement. Chaque plante compte.</p>
+            </div>
+
+
+
+            <!--  md ==> 768px ou >768px -->
+            <div id="KPI-cart" class="grid grid-cols-1 md:grid-cols-3 gap-3 ">
+
+                <!--Nombre total de références (espèces en stock).-->
+
+                <div id="reference-cart" class="mt-6 bg-white rounded-2xl border  px-6">
+                    <p class=" text-[#65766A] text-[13px] pt-3">Références en stock</p>
+                    <p id="reference-quantity" class="font-bold text-[26px] "> 6</p>
+
+                </div>
+
+                <!--Quantité globale d'unités en stock.-->
+                <div id="quantity-cart" class="bg-white rounded-2xl px-6 border mt-6 ">
+                    <p class="pt-3 text-[#65766A] text-[13px]">Quantité globale</p>
+                    <span class="flex flex-row">
+                        <p id="plants-quantity" class="font-bold text-[26px] ">146</p>
+                        <p class="px-6 mt-6 text-[12px] text-[#65766A] "> plantes à cultiver</p>
+                    </span>
+                </div>
+
+                <!--Valeur financière totale de l'inventaire (en DH).-->
+                <div id="valeur_total-cart" class="bg-white rounded-2xl px-6 border mt-6 ">
+                    <p class="pt-3 text-[#65766A] text-[13px]">Valeur totale (DH)</p>
+                    <span class="flex flex-row">
+                        <p id="plants-quantity" class="font-bold text-[26px] ">14666</p>
+                        <p class="px-6 mt-6 text-[12px] text-[#65766A] "> valeur de votre inventaire</p>
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="meteo-section" class="mt-9  grid  border rounded-2xl bg-[#246447]  ">
+            <div id="metio-cart" class=" flex flex-row justify-between px-1 ">
+                <div class=" flex flex-row gap-28">
+                    <div class=" ">
+                        <span class="">
+                            <h3 class="text-[#D3E2D3] text-[9px] px-4 pt-2">MÉTÉO AGRICOLE</h3>
+                            <p class="mt-4 px-4 text-[#D3E2D3]"> Youssoufia, Maroc </p>
+                        </span>
+                        <div class="mt-4 px-4 ">
+                            <span class="flex flex-row gap-3"><img src="logo/sun.png" alt="sun-pic">
+                                <p id="temperature" class="font-bold text-[32px] text-[#FFFFFF] "> 26</p>
+                                <p class="  text-[22px] text-[#FFFFFF]">°</p>
+                                <span class="flex flex-col">
+                                    <p class="text-[#FFFFFF]">Ensoleillé</p>
+                                    <p class="text-[#FFFFFF] text-[8px] ">Ressenti 28°</p>
+                                </span>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-24 ">
+                        <span class=" flex flex-row gap-2 "> <img src="logo/wind.png" alt="wind-logo">
+                            <p id="wind-km" class="text-[#FFFFFF] font-bold text-[22px]"> 14</p>
+                            <p class="text-[#FFFFFF] mt-2 ">km/h</p>
+
+                        </span>
+                        <span class="text-[12px]">
+                            <p id="wind-description" class=" text-[#FFFFFF] ml-9">Vent · nord-ouest</p>
+                        </span>
+                    </div>
+
+
+                    <div class="mt-24 ">
+                        <span class=" flex flex-row gap-2"> <img src="logo/drop.png" alt="drop-logo">
+                            <p id="drop-mm" class="text-[#FFFFFF] font-bold text-[22px]"> 0</p>
+                            <p class="text-[#FFFFFF] mt-2 ">mm</p>
+
+                        </span>
+                        <span class="text-[12px]">
+                            <p id="drop-description" class=" text-[#FFFFFF] ml-9">Précipitations</p>
+                        </span>
+                    </div>
+                </div>
+                <div class="">
+                    <div class="p-5 ml-28">
+
+
+                        <div class=" flex flex-col gap-3  ">
+                            <div class=" py-3">
+                                <select id="select-input"
+                                    class="border-4 border-white-300 rounded-xl max-w-xl px-10 py-2 bg-white ">
+
+                                    <option value="">Youssoufia</option>
+                                    <option value="">Marrakech</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class=" bg-[#365E48] rounded-2xl ">
+                                <span class="flex flex-col px-3 p-5 ">
+                                    <p id="conseil" class=" text-[#FFFFFF] px-4 py-3 font-bold">Arrosez en fin de
+                                        journée
+                                    </p>
+                                    <p id="conseil-description" class="text-[#FFFFFF] text-[12px] ml-4  ">Sol sec
+                                        attendu.
+                                        Privilégiez un arrosage
+                                        au pied des plantes, après 18 h.</p>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <section id="inventaire" class="mt-9 flex flex-row">
+            <div class="flex flex-col">
+                <div class=" ">
+                    <span class=" ">
+                        <h4 class="font-bold text-[22px]"> Votre inventaire</h4>
+                    </span>
+
+                    <div id="inventaire-input" class="">
+                        <input id="plant-cherche" type="text" placeholder="Recherche par nom" class="  ">
+
+                        <select id="select-input-inventaire"
+                            class="border-4 border-white-300 rounded-xl max-w-xl px-10 py-2 bg-white ">
+                            <option value="" disabled selected>Toutes les categories </option>
+                            <option value=""></option>
+                            <option value=""></option>
+
+                        </select>
+
+                        <select id="trier-plantes"
+                            class="border-4 border-white-300 rounded-xl max-w-xl px-10 py-2 bg-white ">
+                            <option value="">Default </option>
+                            <option value="">Nom A-Z</option>
+                            <option value="">Nom Z-A</option>
+                        </select>
+
+
+                    </div>
+                </div>
+
+
+                <div id="plants-carte" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
+                    <div class=" border border-white-300 ">
+                        <span id="img-carte"><img src="logo/Photo · Monstera deliciosa.png"></span>
+                        <p id="plant-categorie" class=""> PLANTE D’INTÉRIEUR</p>
+                        <p id="plant-name" class="font-bold"> Monstera deliciosa</p>
+                        <p id=" " class=""> Lumière indirecte</p>
+                        <span class="flex flex-row ">
+                            <p id="plant-price" class="font-bold"> 12 DH</p>
+                            <p id="quantity-plant-stock" class="ml-40 font-bold"> 22</p>
+                        </span>
+                        <span class="flex flex-row gap-28">
+                            <button class=" ">modifier</button>
+                            <button class=" "> supprimer</button>
+                        </span>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+            <div class="bg-white  flex flex-col gap-4 p-5">
+                <span class="">
+                <p class="font-bold text-[19px] ">Nouvelle plante</p>
+                <p class="text-[12px] text-[#65766A]">Un nouveau départ dans votre pépinière.</p>
+                </span>
+                <label for="new-plant-name" class="font-bold text-[15px]" >Nom de la plante *</label>
+                <input id="new-plant-name" placeholder="Ex. Monstera deliciosa" class=" ">
+                <label for="new-plant-categorie" class="font-bold text-[15px]">Catégorie *</label>
+                <select id="new-plant-categorie" placeholder="Choisir une catégorie" class=" ">
+                    <option value="" disabled selected>Choisir une catégorie</option>
+                    <option value=""></option>
+                </select>
+
+
+                <label for="new-plant-exposition" class="font-bold text-[15px]">Exposition * </label>
+                <select id="new-plant-exposition" placeholder="Choisir une catégorie" class=" ">
+                    <option value="" disabled selected>Choisir une Exposition</option>
+                </select>
+
+                <div class=" flex flex-row">
+                    <span class="">
+                        <label for="quantity-new-planet" class="font-bold text-[15px]"> Quantité *</label>
+                        <input id="quantity-new-planet" type="number" placeholder="0">
+                    </span>
+                    <span class="">
+                        <label for="prix-new-planet" class="font-bold text-[15px]">Prix unitaire (DH) *</label>
+                        <input id="prix-new-planet" placeholder="0.00">
+                </div>
+
+                <label for="new-planet-img" class="font-bold text-[15px]">URL image</label>
+                <input id="new-planet-img" placeholder="https://exemple.com/plante.jpg">
+
+                <button id="enregistrer-new-plant" class="">Enregistrer la plante</button>
+                <button id="annulert" class="">Annuler</button>
+            </div>
+
+
+
+
+
+
+
+
+        </section>
+    </main>
+</body>
+
+</html>
