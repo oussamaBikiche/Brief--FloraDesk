@@ -267,7 +267,7 @@ plantCart.addEventListener('click', (event) => {
 
 modificationBtn.addEventListener('click', () => {
     function enregistrerModification() {
-
+if(!validateAll())return;
         cartModifier = plants.find((cart) => cart.id === idCart);
         if (!cartModifier) return
 
@@ -294,6 +294,8 @@ modificationBtn.addEventListener('click', () => {
     }
     enregistrerModification()
 })
+
+
 //Annuler le modification
 const annuler = document.getElementById("annuler");
 annuler.addEventListener('click', () => {
@@ -316,13 +318,56 @@ annuler.addEventListener('click', () => {
 
 
 //l'Ajoute d'une plant
+
+
+//Rejex Rules
+const regexRules = {
+    name:/^[a-zA-ZÀ-ÿ\s'-]{2,60}$/,
+    price: /^(?!0+(?:\.0+)?$)\d+(?:\.\d{1,2})?$/,
+    quantity: /^\d+$/,
+    image: /^(https?:\/\/[^\s$.?#].[^\s]*)?$/i
+};
+
+const errname = document.getElementById('err-name');
+
+const errQuantity = document.getElementById("err-quantity");
+const errPrice = document.getElementById("err-price");
+const errImg = document.getElementById("err-img");
+
+function ValidateField(input, Regex, element) {
+    let value = input.value.trim();
+    let isValid = Regex.test(value)
+
+    if (!isValid) {
+        element.classList.remove("hidden");
+        input.classList.remove("border-red-500");
+        return false;
+    }
+    else {
+        element.classList.add("hidden");
+        input.classList.add("border-red-500");
+        return true;
+    }
+}
+
+function validateAll(){
+    const v1=ValidateField(newPlantName, regexRules.name,errname )
+    const v2=ValidateField(prixNewPlant,regexRules.price ,errPrice )
+    const v3=ValidateField(quantityNewPlant,regexRules.quantity ,errQuantity )
+    const v4=ValidateField(newPlantImg,regexRules.image,errImg)
+    
+    return v1&&v2&&v3&&v4
+}
+
+
+
 let objtPlant = {};
-let newId = null;
+
 enregistrerPlantBtn.addEventListener('click', () => {
-    let idnew = plants.length;
-    newId = "plt-" + idnew
+
 
     function AjouterPlant() {
+if(! validateAll()) return 
 
         objtPlant.category = newPlantCategorie.value;
         objtPlant.exposition = newPlantExposition.value;
@@ -335,7 +380,7 @@ enregistrerPlantBtn.addEventListener('click', () => {
         objtPlant.scientificName = scientificName.value;
         objtPlant.watering = wateringPlant.value;
 
-
+        console.log(objtPlant)
         plants.push(objtPlant);
         AfficherPlants(plants);
 
@@ -351,5 +396,6 @@ enregistrerPlantBtn.addEventListener('click', () => {
     }
 
     AjouterPlant()
+
 })
 

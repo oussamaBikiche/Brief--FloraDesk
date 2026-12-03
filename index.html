@@ -156,8 +156,8 @@
 
                         <select id="select-input-inventaire"
                             class="border-4 border-white-300 rounded-xl max-w-xl px-10 py-2 bg-white ">
-                            <option value="Toutes" >Toutes les categories </option>
-                          
+                            <option value="Toutes">Toutes les categories </option>
+
 
                         </select>
 
@@ -175,9 +175,11 @@
 
 
             <div class="flex flex-row gap-6 ">
-               <div id="empty-message" class="hidden "> <p class="font-bold text-[33px] " > Try again </p></div>
-               
-               
+                <div id="empty-message" class="hidden ">
+                    <p class="font-bold text-[33px] "> Try again </p>
+                </div>
+
+
                 <div id="plants-carte" class="">
                     <div id="plant-cart" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6 border border-white-300 ">
                         <!--       <span id="img-carte"><img src="logo/Photo · Monstera deliciosa.png"></span>
@@ -207,16 +209,19 @@
                     </span>
                     <label for="new-plant-name" class="font-bold text-[15px]">Nom de la plante *</label>
                     <input id="new-plant-name" placeholder="Ex. Monstera deliciosa" class=" ">
-                     <label for="scientificName" class="font-bold text-[15px]">scientificName *</label>
+                    <p id="err-name" class="text-red-600 text-xs hidden">Entre a correct name</p>
+
+
+                    <label for="scientificName" class="font-bold text-[15px]">scientificName *</label>
                     <input id="scientificName" placeholder="Ex. Jasminum officinale" class=" ">
-                     <label for="new-plant-categorie" class="font-bold text-[15px]">Catégorie *</label>
-                     
                     
+
+                    <label for="new-plant-categorie" class="font-bold text-[15px]">Catégorie *</label>
                     <select id="new-plant-categorie" placeholder="Choisir une catégorie" class=" ">
                         <option value="" disabled selected>Choisir une catégorie</option>
-                        </select>
+                    </select>
 
- <label for="watering-plant" class="font-bold text-[15px]">watering *</label>
+                    <label for="watering-plant" class="font-bold text-[15px]">watering *</label>
                     <input id="watering-plant" placeholder="Ex. Monstera deliciosa" class=" ">
                     <label for="new-plant-exposition" class="font-bold text-[15px]">Exposition * </label>
                     <select id="new-plant-exposition" placeholder="Choisir une catégorie" class=" ">
@@ -227,20 +232,29 @@
                         <span class="">
                             <label for="quantity-new-plant" class="font-bold text-[15px]"> Quantité *</label>
                             <input id="quantity-new-plant" type="number" placeholder="0">
+                            <p id="err-quantity" class="text-red-600 text-xs hidden">Entre correct Quantité</p>
                         </span>
+
                         <span class="">
                             <label for="prix-new-plant" class="font-bold text-[15px]">Prix unitaire (DH) *</label>
                             <input id="prix-new-plant" placeholder="0.00">
+                            <p id="err-price" class="text-red-600 text-xs hidden">Entre correct prix</p>
                     </div>
 
                     <label for="new-plant-img" class="font-bold text-[15px]">URL image</label>
                     <input id="new-plant-img" placeholder="https://exemple.com/plante.jpg">
+                    <p id="err-img" class="text-red-600 text-xs hidden">URL image incorrect</p>
 
-                 <div class="flex flex-col p-4 gap-2">
-                     <button id="enregistrer-plant" class="bg-sky-300 p-2 border border-gray-300 rounded-xl">Enregistrer la nouvelle plant</button> 
-                     <button id="modification-plant"  class=" bg-sky-300 p-2 border border-gray-300 rounded-xl hidden">Enregistrer le modification</button>
-                     <button id="annuler" class=" p-2 border border-gray-300 rounded-xl">Annuler</button>
-                 </div>
+
+                    <div class="flex flex-col p-4 gap-2">
+                        <button id="enregistrer-plant"
+                            class="bg-sky-300 p-2 border border-gray-300 rounded-xl">Enregistrer la nouvelle
+                            plant</button>
+                        <button id="modification-plant"
+                            class=" bg-sky-300 p-2 border border-gray-300 rounded-xl hidden">Enregistrer le
+                            modification</button>
+                        <button id="annuler" class=" p-2 border border-gray-300 rounded-xl">Annuler</button>
+                    </div>
                 </div>
             </div>
 
