@@ -16,9 +16,8 @@
                 <p class="text-[#65766A] text-[13px]"> Gestion de Pépinière & Météo Agricole
             </span>
         </div>
-        <div class="flex flex-row  gap-3 items-center mr-28 "> <span class=""><img src="logo/grid.png"
-                    alt="dashboard_logo"></span>
-            <p class="">Tableau de bord</p>
+        <div class="flex flex-row  gap-3 items-center mr-28 "> 
+            <p class=""></p>
         </div>
         <div class="flex flex-row gap-2 items-center"> <span><img src="logo/pin.png" alt="pin_logo"></span><span
                 class="">
@@ -71,18 +70,18 @@
             <div id="metio-cart" class=" flex flex-row justify-between px-1 ">
                 <div class=" flex flex-row gap-28">
                     <div class=" ">
-                        <span class="">
+                        <div class="">
                             <h3 class="text-[#D3E2D3] text-[9px] px-4 pt-2">MÉTÉO AGRICOLE</h3>
-                            <p class="mt-4 px-4 text-[#D3E2D3]"> Youssoufia, Maroc </p>
-                        </span>
+                           <div class="flex flex-row">
+                            <p id="select-city" class="mt-4 px-4 text-[#D3E2D3]">  city,country</p>
+                          
+                           </div>
+                        </div>
                         <div class="mt-4 px-4 ">
                             <span class="flex flex-row gap-3"><img src="logo/sun.png" alt="sun-pic">
-                                <p id="temperature" class="font-bold text-[32px] text-[#FFFFFF] "> 26</p>
-                                <p class="  text-[22px] text-[#FFFFFF]">°</p>
-                                <span class="flex flex-col">
-                                    <p class="text-[#FFFFFF]">Ensoleillé</p>
-                                    <p class="text-[#FFFFFF] text-[8px] ">Ressenti 28°</p>
-                                </span>
+                                <p id="temperature" class="font-bold text-[32px] text-[#FFFFFF] ">00</p>
+                                
+                             
                             </span>
 
                         </div>
@@ -91,20 +90,20 @@
 
                     <div class="mt-24 ">
                         <span class=" flex flex-row gap-2 "> <img src="logo/wind.png" alt="wind-logo">
-                            <p id="wind-km" class="text-[#FFFFFF] font-bold text-[22px]"> 14</p>
-                            <p class="text-[#FFFFFF] mt-2 ">km/h</p>
+                            <p id="wind-km" class="text-[#FFFFFF] font-bold text-[22px]">00 </p>
+                            
 
                         </span>
                         <span class="text-[12px]">
-                            <p id="wind-description" class=" text-[#FFFFFF] ml-9">Vent · nord-ouest</p>
+                            <p id="wind-description" class=" text-[#FFFFFF] ml-9">Vent·nord-ouest</p>
                         </span>
                     </div>
 
 
                     <div class="mt-24 ">
                         <span class=" flex flex-row gap-2"> <img src="logo/drop.png" alt="drop-logo">
-                            <p id="drop-mm" class="text-[#FFFFFF] font-bold text-[22px]"> 0</p>
-                            <p class="text-[#FFFFFF] mt-2 ">mm</p>
+                            <p id="drop-mm" class="text-[#FFFFFF] font-bold text-[22px]"> 00</p>
+                            
 
                         </span>
                         <span class="text-[12px]">
@@ -120,23 +119,19 @@
                             <div class=" py-3">
                                 <select id="select-input"
                                     class="border-4 border-white-300 rounded-xl max-w-xl px-10 py-2 bg-white ">
+                                    <option value=""></option>
+                                 
 
-                                    <option value="">Youssoufia</option>
-                                    <option value="">Marrakech</option>
-
-                                </select>
+                                    </select>
 
                             </div>
 
                             <div class=" bg-[#365E48] rounded-2xl ">
                                 <span class="flex flex-col px-3 p-5 ">
-                                    <p id="conseil" class=" text-[#FFFFFF] px-4 py-3 font-bold">Arrosez en fin de
-                                        journée
+                                    <p id="conseil" class=" text-[#FFFFFF] px-4 py-3 font-bold">
                                     </p>
-                                    <p id="conseil-description" class="text-[#FFFFFF] text-[12px] ml-4  ">Sol sec
-                                        attendu.
-                                        Privilégiez un arrosage
-                                        au pied des plantes, après 18 h.</p>
+                                    <p id="conseil-description" class="text-[#FFFFFF] text-[12px] ml-4  ">
+                                     </p>
                                 </span>
                             </div>
                         </div>
@@ -152,12 +147,12 @@
                     </span>
 
                     <div id="inventaire-input" class="">
-                        <input id="plant-cherche" type="text" placeholder="Recherche par nom" class="  ">
+                        <input id="plant-cherche" type="text" placeholder="Recherche par nom" class="border-4 border-gray-300 rounded-xl max-w-xl py-1 px-1 ">
 
                         <select id="select-input-inventaire"
                             class="border-4 border-white-300 rounded-xl max-w-xl px-10 py-2 bg-white ">
-                            <option value="Toutes" >Toutes les categories </option>
-                          
+                            <option value="Toutes">Toutes les categories </option>
+
 
                         </select>
 
@@ -175,9 +170,11 @@
 
 
             <div class="flex flex-row gap-6 ">
-               <div id="empty-message" class="hidden "> <p class="font-bold text-[33px] " > Try again </p></div>
-               
-               
+                <div id="empty-message" class="hidden ">
+                    <p class="font-bold text-[33px] "> Try again </p>
+                </div>
+
+
                 <div id="plants-carte" class="">
                     <div id="plant-cart" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6 border border-white-300 ">
                         <!--       <span id="img-carte"><img src="logo/Photo · Monstera deliciosa.png"></span>
@@ -207,16 +204,16 @@
                     </span>
                     <label for="new-plant-name" class="font-bold text-[15px]">Nom de la plante *</label>
                     <input id="new-plant-name" placeholder="Ex. Monstera deliciosa" class=" ">
-                     <label for="scientificName" class="font-bold text-[15px]">scientificName *</label>
+                    <label for="scientificName" class="font-bold text-[15px]">scientificName *</label>
                     <input id="scientificName" placeholder="Ex. Jasminum officinale" class=" ">
-                     <label for="new-plant-categorie" class="font-bold text-[15px]">Catégorie *</label>
-                     
-                    
+                    <label for="new-plant-categorie" class="font-bold text-[15px]">Catégorie *</label>
+
+
                     <select id="new-plant-categorie" placeholder="Choisir une catégorie" class=" ">
                         <option value="" disabled selected>Choisir une catégorie</option>
-                        </select>
+                    </select>
 
- <label for="watering-plant" class="font-bold text-[15px]">watering *</label>
+                    <label for="watering-plant" class="font-bold text-[15px]">watering *</label>
                     <input id="watering-plant" placeholder="Ex. Monstera deliciosa" class=" ">
                     <label for="new-plant-exposition" class="font-bold text-[15px]">Exposition * </label>
                     <select id="new-plant-exposition" placeholder="Choisir une catégorie" class=" ">
@@ -236,11 +233,15 @@
                     <label for="new-plant-img" class="font-bold text-[15px]">URL image</label>
                     <input id="new-plant-img" placeholder="https://exemple.com/plante.jpg">
 
-                 <div class="flex flex-col p-4 gap-2">
-                     <button id="enregistrer-plant" class="bg-sky-300 p-2 border border-gray-300 rounded-xl">Enregistrer la nouvelle plant</button> 
-                     <button id="modification-plant"  class=" bg-sky-300 p-2 border border-gray-300 rounded-xl hidden">Enregistrer le modification</button>
-                     <button id="annuler" class=" p-2 border border-gray-300 rounded-xl">Annuler</button>
-                 </div>
+                    <div class="flex flex-col p-4 gap-2">
+                        <button id="enregistrer-plant"
+                            class="bg-sky-300 p-2 border border-gray-300 rounded-xl">Enregistrer la nouvelle
+                            plant</button>
+                        <button id="modification-plant"
+                            class=" bg-sky-300 p-2 border border-gray-300 rounded-xl hidden">Enregistrer le
+                            modification</button>
+                        <button id="annuler" class=" p-2 border border-gray-300 rounded-xl">Annuler</button>
+                    </div>
                 </div>
             </div>
 
@@ -255,6 +256,7 @@
 
 
     <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/weather.js"></script>
 </body>
 
 </html>

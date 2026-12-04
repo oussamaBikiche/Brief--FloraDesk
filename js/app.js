@@ -6,17 +6,17 @@ async function getPlants() {
         const response = await fetch("./plants.json")
 
         if (!response.ok) {
-            const problem = await response.json();
-            console.log(problem.message)
+           throw new Error ("Something went wrong")
 
 
         }
         let data = await response.json();
-        let test = data.plants;
-        return test;
+        return data.plants;
+        
     }
-    catch {
-        throw new Error('Something went wrong');
+    catch (error){
+      console.error("Error " ,error)
+      return []
     }
 
 
@@ -213,9 +213,12 @@ plantCart.addEventListener('click', (event) => {
 
             let dataId = deletBtn.dataset.id;
             console.log(dataId);
+            if(confirm("voulez vous supprimer cette plant")){
             let deletCart = plants.filter((cart) => cart.id !== dataId);
             plants = deletCart
             AfficherPlants(plants)
+}  
+          
         }
 
 
@@ -279,7 +282,7 @@ modificationBtn.addEventListener('click', () => {
         cartModifier.quantity = quantityNewPlant.value;
         cartModifier.scientificName = scientificName.value;
         cartModifier.watering = wateringPlant.value;
-        plants.push(cartModifier)
+      
         AfficherPlants(plants)
 
         newPlantName.value = "";
@@ -352,4 +355,3 @@ enregistrerPlantBtn.addEventListener('click', () => {
 
     AjouterPlant()
 })
-
