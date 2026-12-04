@@ -202,6 +202,53 @@ trierPlantes.addEventListener('change', () => {
     triParName()
 })
 
+//trier pa prix croissant && décroissant 
+
+const trierParPrix=document.getElementById('trier-par-prix')
+trierParPrix.addEventListener('change',()=>{
+function trierParPrice(){
+
+if(trierParPrix==="Default"){
+    AfficherPlants(plants);
+}
+else if(trierParPrix.value==="A"){
+  const pricCroissante=[...plants].sort((a,b)=>a.price-b.price);
+  AfficherPlants(pricCroissante);
+}
+else{
+    const priceDecroissante=[...plants].sort((a,b)=>b.price-a.price);
+    AfficherPlants(priceDecroissante)
+}
+
+
+}
+  trierParPrice()   
+})
+
+
+//trier par quantity de stock
+const trierParQuantity=document.getElementById('trier-par-quantity')
+
+trierParQuantity.addEventListener('change',()=>{
+    function triParStock(){
+if(trierParQuantity.value==="Default"){
+    AfficherPlants(plants)
+}
+else if(trierParQuantity.value==="A"){
+    let enStock=plants.filter((plant)=>plant.quantity>0)
+    AfficherPlants(enStock)
+}
+else{
+    let repture=plants.filter((plant)=>plant.quantity===0)
+    AfficherPlants(repture);
+}
+
+    }
+     triParStock();
+})
+
+
+
 //Supprimer d'un cart 
 const plantCart = document.getElementById('plant-cart')
 
