@@ -472,4 +472,58 @@ enregistrerPlantBtn.addEventListener('click', () => {
     }
 
     AjouterPlant()
+    NombreReferenceEnStock()
+    quantityGlobalDePlants()
+     valeurTotal()
 })
+
+
+
+// ===KPI
+
+//Nombre of reference in stock
+const referenceQuantity=document.getElementById("reference-quantity")
+
+function NombreReferenceEnStock(){
+
+    let NombreReference=plants.filter((plant)=>plant.quantity>0);
+
+referenceQuantity.textContent=NombreReference.length;
+
+
+}
+ NombreReferenceEnStock()
+
+
+//number de quantity global of plants
+ const plantsQuantity=document.getElementById("plants-quantity");
+
+ function quantityGlobalDePlants(){
+let quantity1=0;
+let quantity=0;
+    plants.forEach(plant=>{
+quantity1=plant.quantity
+quantity+=quantity1;
+})
+     plantsQuantity.textContent=quantity;
+
+ }
+ quantityGlobalDePlants()
+
+
+ //valeur total of plants
+ const plantsValeur=document.getElementById("plants-valeur");
+ function valeurTotal(){
+let somme;
+let totalValeur=0;
+    plants.forEach((plant)=>{
+somme=plant.price*plant.quantity;
+
+totalValeur+=somme
+    })
+    console.log(totalValeur)
+     plantsValeur.textContent=totalValeur;
+ }
+ valeurTotal()
+
+ 
