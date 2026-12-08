@@ -6,17 +6,17 @@ async function getPlants() {
         const response = await fetch("./plants.json")
 
         if (!response.ok) {
-            const problem = await response.json();
-            console.log(problem.message)
+            throw new Error("Something went wrong")
 
 
         }
         let data = await response.json();
-        let test = data.plants;
-        return test;
+        return data.plants;
+
     }
-    catch {
-        throw new Error('Something went wrong');
+    catch (error) {
+        console.error("Error ", error)
+        return []
     }
 
 
@@ -30,10 +30,11 @@ console.log(plants);
 function AfficherPlants(itemToDisplay) {
     const plantCart = document.getElementById('plant-cart');
     plantCart.innerHTML = "";
-
     itemToDisplay.forEach((plant) => {
+if(plant.quantity>5){
 
-        plantCart.innerHTML += `  
+
+  plantCart.innerHTML += `  
                         <div class="p-4 border-2 border-gray-200" data-id=${plant.id}>
                         <span  ><img class="h-40 w-40 rounded-xl" src=${plant.image}></span>
                         <p  class="">${plant.category}</p>
@@ -49,6 +50,30 @@ function AfficherPlants(itemToDisplay) {
                         </span>
                     </div>`
 
+}
+
+//valeur critique
+else{
+
+ plantCart.innerHTML += `  
+                        <div class="p-4 border-2 border-[red]" data-id=${plant.id}>
+                        <span  ><img class="h-40 w-40 rounded-xl" src=${plant.image}></span>
+                        <p  class="">${plant.category}</p>
+                        <p  class="font-bold"> ${plant.name}</p>
+                        <p  class=""> ${plant.exposition}</p>
+                        <span class="flex flex-row gap-12">
+                            <p  class="font-bold"> ${plant.price}DH</p>
+                            <p  class=" font-bold"> ${plant.quantity}</p>
+                        </span>
+                        <span class="flex flex-row gap-2">
+                            <button class="modifier text-[green]" data-id=${plant.id}>modifier</button>
+                            <button class="delete text-[red] " data-id=${plant.id}> supprimer</button>
+                        </span>
+                    </div>`
+
+}
+      
+
     })
 
 }
@@ -61,26 +86,27 @@ const plantCherche = document.getElementById('plant-cherche');
 const emptyMessage = document.getElementById('empty-message')
 
 // ==> Search plants
-plantCherche.addEventListener('input', () => {
-    function Search() {
-        let filtredPlants = plants.filter((plant) => plant.name.toLowerCase().includes(plantCherche.value.toLowerCase()))
+plantCherche.addEventListener('input', () => Master())
+// plantCherche.addEventListener('input', () => {
+//     function Search() {
+//         let filtredPlants = plants.filter((plant) => plant.name.toLowerCase().includes(plantCherche.value.toLowerCase()))
 
-        if (filtredPlants.length > 0) {
+//         if (filtredPlants.length > 0) {
 
-            emptyMessage.style.display = 'none';
-            AfficherPlants(filtredPlants);
-        }
-        else {
-            emptyMessage.style.display = 'block';
-            AfficherPlants(filtredPlants);
+//             emptyMessage.style.display = 'none';
+//             AfficherPlants(filtredPlants);
+//         }
+//         else {
+//             emptyMessage.style.display = 'block';
+//             AfficherPlants(filtredPlants);
 
-        }
+//         }
 
 
-    }
+//     }
 
-    Search()
-})
+//     Search()
+// })
 
 
 //==> filtrer par category 
@@ -155,52 +181,169 @@ filtrerExpositions()
 
 // filtrer les plants par category 
 let SelectInputValue = selectInputInventaire.value;
-selectInputInventaire.addEventListener('change', () => {
+selectInputInventaire.addEventListener('change', () => Master());
 
-    function filtreParCategory() {
+// selectInputInventaire.addEventListener('change', () => {
 
-        if (selectInputInventaire.value === "Toutes") {
-            AfficherPlants(plants);
-        }
-        else {
-            const PlantParCategory = plants.filter((plant) => plant.category === selectInputInventaire.value);
+// function filtreParCategory() {
 
-            AfficherPlants(PlantParCategory)
+//     if (selectInputInventaire.value === "Toutes") {
+//         AfficherPlants(plants);
+//     }
+//     else {
+//         const PlantParCategory = plants.filter((plant) => plant.category === selectInputInventaire.value);
 
-        }
+//         AfficherPlants(PlantParCategory)
 
-
-    }
-    filtreParCategory()
+//     }
 
 
-})
+// }
+// filtreParCategory()
+
+
+// })
 
 //JavaScript Array sort alphabetical order localeCompare . .tri par A-Z  Z-A
 const trierPlantes = document.getElementById('trier-plantes');
+ trierPlantes.addEventListener('change', () => Master());
+// trierPlantes.addEventListener('change', () => {
 
-trierPlantes.addEventListener('change', () => {
+// function triParName() {
+//     if (trierPlantes.value === "Default") {
+//         AfficherPlants(plants);
+//     }
+//     else if (trierPlantes.value === "A") {
+//         console.log(trierPlantes.value)
+//         const triParName = [...plants].sort((a, b) => a.name.localeCompare(b.name, "fr"))
+//         AfficherPlants(triParName)
+//     }
+//     else {
+//         const triParName = [...plants].sort((a, b) => b.name.localeCompare(a.name, 'fr'))
 
-    function triParName() {
-        if (trierPlantes.value === "Default") {
-            AfficherPlants(plants);
-        }
-        else if (trierPlantes.value === "A") {
-            console.log(trierPlantes.value)
-            const triParName = [...plants].sort((a, b) => a.name.localeCompare(b.name, "fr"))
-            AfficherPlants(triParName)
-        }
-        else {
-            const triParName = [...plants].sort((a, b) => b.name.localeCompare(a.name, 'fr'))
+//         AfficherPlants(triParName)
+//     }
 
-            AfficherPlants(triParName)
-        }
+// }
+
+
+//     triParName()
+// })
+
+//trier pa prix croissant && décroissant 
+
+const trierParPrix = document.getElementById('trier-par-prix')
+// trierParPrix.addEventListener('change', () => Master());
+// trierParPrix.addEventListener('change',()=>{
+// function trierParPrice(plants){
+
+// if(trierParPrix==="Default"){
+//     AfficherPlants(plants);
+// }
+// else if(trierParPrix.value==="A"){
+//   const pricCroissante=[...plants].sort((a,b)=>a.price-b.price);
+//   AfficherPlants(pricCroissante);
+// }
+// else{
+//     const priceDecroissante=[...plants].sort((a,b)=>b.price-a.price);
+//     AfficherPlants(priceDecroissante)
+// }
+
+
+// }
+
+// })
+
+
+//trier par quantity de stock
+const trierParQuantity = document.getElementById('trier-par-quantity')
+// trierParQuantity.addEventListener('change',  Master)
+// trierParQuantity.addEventListener('change', () => {
+//     function triParStock() {
+//         if (trierParQuantity.value === "Default") {
+//             AfficherPlants(plants)
+//         }
+//         else if (trierParQuantity.value === "A") {
+//             let enStock = plants.filter((plant) => plant.quantity > 0)
+//             AfficherPlants(enStock)
+//         }
+//         else {
+//             let repture = plants.filter((plant) => plant.quantity === 0)
+//             AfficherPlants(repture);
+//         }
+
+//     }
+//     triParStock();
+// })
+
+function Master() {
+
+
+    let filtredPlants = plants.filter((plant) => plant.name.toLowerCase().includes(plantCherche.value.toLowerCase()) && ((plant.category === selectInputInventaire.value) || (selectInputInventaire.value === "Toutes")))
+
+    console.log(filtredPlants)
+
+    if (filtredPlants.length > 0) {
+
+        emptyMessage.style.display = 'none';
+        AfficherPlants(filtredPlants);
+    }
+    else {
+        emptyMessage.style.display = 'block';
+        AfficherPlants(filtredPlants);
 
     }
 
 
-    triParName()
-})
+
+    if (trierPlantes.value === "Default") {
+        AfficherPlants(filtredPlants);
+    }
+    else if (trierPlantes.value === "AZ") {
+        console.log(trierPlantes.value)
+        const triParName = [...filtredPlants].sort((a, b) => a.name.localeCompare(b.name, "fr"))
+        AfficherPlants(triParName)
+    }
+    else if (trierPlantes.value === "AZ") {
+        const triParName = [...filtredPlants].sort((a, b) => b.name.localeCompare(a.name, 'fr'))
+
+        AfficherPlants(triParName)
+    }
+    else if (trierPlantes.value === "croissant") {
+        const pricCroissante = [...filtredPlants].sort((a, b) => a.price - b.price);
+        AfficherPlants(pricCroissante);
+
+    }
+    else if (trierPlantes.value === "decroissant") {
+        const pricCroissante = [...filtredPlants].sort((a, b) => b.price - a.price);
+        AfficherPlants(pricCroissante);
+
+    }
+    else if (trierPlantes.value === "stock") {
+        let enStock = filtredPlants.filter((plant) => plant.quantity > 0)
+        AfficherPlants(enStock)
+
+    }
+    else if (trierPlantes.value === "rupture") {
+        let repture = filtredPlants.filter((plant) => plant.quantity === 0)
+        AfficherPlants(repture);
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
 
 //Supprimer d'un cart 
 const plantCart = document.getElementById('plant-cart')
@@ -213,9 +356,12 @@ plantCart.addEventListener('click', (event) => {
 
             let dataId = deletBtn.dataset.id;
             console.log(dataId);
-            let deletCart = plants.filter((cart) => cart.id !== dataId);
-            plants = deletCart
-            AfficherPlants(plants)
+            if (confirm("voulez vous supprimer cette plant")) {
+                let deletCart = plants.filter((cart) => cart.id !== dataId);
+                plants = deletCart
+                AfficherPlants(plants)
+            }
+
         }
 
 
@@ -279,7 +425,7 @@ if(!validateAll())return;
         cartModifier.quantity = quantityNewPlant.value;
         cartModifier.scientificName = scientificName.value;
         cartModifier.watering = wateringPlant.value;
-        plants.push(cartModifier)
+
         AfficherPlants(plants)
 
         newPlantName.value = "";
@@ -366,6 +512,8 @@ let objtPlant = {};
 enregistrerPlantBtn.addEventListener('click', () => {
 
 
+enregistrerPlantBtn.addEventListener('click', () => {
+   
     function AjouterPlant() {
 if(! validateAll()) return 
 
@@ -398,4 +546,24 @@ if(! validateAll()) return
     AjouterPlant()
 
 })
+     plantsQuantity.textContent=quantity;
+
+ }
+ quantityGlobalDePlants()
+
+
+ //valeur total of plants
+ const plantsValeur=document.getElementById("plants-valeur");
+ function valeurTotal(){
+let somme;
+let totalValeur=0;
+    plants.forEach((plant)=>{
+somme=plant.price*plant.quantity;
+
+totalValeur+=somme
+    })
+    console.log(totalValeur)
+     plantsValeur.textContent=totalValeur;
+ }
+ valeurTotal()
 
