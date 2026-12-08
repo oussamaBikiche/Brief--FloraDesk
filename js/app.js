@@ -387,6 +387,7 @@ plantCart.addEventListener('click', (event) => {
 })
 
 modificationBtn.addEventListener('click', () => {
+  if(!validateAll())return;
     function enregistrerModification() {
 
         cartModifier = plants.find((cart) => cart.id === idCart);
@@ -411,7 +412,8 @@ modificationBtn.addEventListener('click', () => {
         quantityNewPlant.value = "";
         scientificName.value = "";
         wateringPlant.value = "";
-
+   modificationBtn.style.display = 'none';
+        enregistrerPlantBtn.style.display = 'block';
     }
     enregistrerModification()
 })
@@ -430,21 +432,60 @@ annuler.addEventListener('click', () => {
         quantityNewPlant.value = "";
         scientificName.value = "";
         wateringPlant.value = "";
-
+   modificationBtn.style.display = 'none';
+        enregistrerPlantBtn.style.display = 'block';
     }
     annulerModification()
 })
 
+//Rejex Rules
+const regexRules = {
+    name:/^[a-zA-ZÀ-ÿ\s'-]{2,60}$/,
+    price: /^(?!0+(?:\.0+)?$)\d+(?:\.\d{1,2})?$/,
+    quantity: /^\d+$/,
+    image: /^(https?:\/\/[^\s$.?#].[^\s]*)?$/i
+};
+
+const errname = document.getElementById('err-name');
+
+const errQuantity = document.getElementById("err-quantity");
+const errPrice = document.getElementById("err-price");
+const errImg = document.getElementById("err-img");
+
+function ValidateField(input, Regex, element) {
+    let value = input.value.trim();
+    let isValid = Regex.test(value)
+
+    if (!isValid) {
+        element.classList.remove("hidden");
+        input.classList.add("border-red-500");
+        return false;
+    }
+    else {
+        element.classList.add("hidden");
+        input.classList.remove("border-red-500");
+        return true;
+    }
+}
+
+function validateAll(){
+    const v1=ValidateField(newPlantName, regexRules.name,errname )
+    const v2=ValidateField(prixNewPlant,regexRules.price ,errPrice )
+    const v3=ValidateField(quantityNewPlant,regexRules.quantity ,errQuantity )
+    const v4=ValidateField(newPlantImg,regexRules.image,errImg)
+    
+    return v1&&v2&&v3&&v4
+}
+
+
 
 //l'Ajoute d'une plant
-let objtPlant = {};
-let newId = null;
+
 enregistrerPlantBtn.addEventListener('click', () => {
-    let idnew = plants.length;
-    newId = "plt-" + idnew
+    if(!validateAll())return;
 
     function AjouterPlant() {
-
+let objtPlant = {};
         objtPlant.category = newPlantCategorie.value;
         objtPlant.exposition = newPlantExposition.value;
         objtPlant.id = crypto.randomUUID();
@@ -473,3 +514,51 @@ enregistrerPlantBtn.addEventListener('click', () => {
 
     AjouterPlant()
 })
+
+// ===KPI
+
+//Nombre of reference in stock
+const referenceQuantity=document.getElementById("reference-quantity")
+
+function NombreReferenceEnStock(){
+
+    let NombreReference=plants.filter((plant)=>plant.quantity>0);
+
+referenceQuantity.textContent=NombreReference.length;
+
+
+}
+ NombreReferenceEnStock()
+
+
+//number de quantity global of plants
+ const plantsQuantity=document.getElementById("plants-quantity");
+
+ function quantityGlobalDePlants(){
+let quantity1=0;
+let quantity=0;
+    plants.forEach(plant=>{
+quantity1=plant.quantity
+quantity+=quantity1;
+})
+     plantsQuantity.textContent=quantity;
+
+ }
+ quantityGlobalDePlants()
+
+
+ //valeur total of plants
+ const plantsValeur=document.getElementById("plants-valeur");
+ function valeurTotal(){
+let somme;
+let totalValeur=0;
+    plants.forEach((plant)=>{
+somme=plant.price*plant.quantity;
+
+totalValeur+=somme
+    })
+    console.log(totalValeur)
+     plantsValeur.textContent=totalValeur;
+ }
+ valeurTotal()
+
