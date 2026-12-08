@@ -412,6 +412,7 @@ plantCart.addEventListener('click', (event) => {
 })
 
 modificationBtn.addEventListener('click', () => {
+  if(!validateAll())return;
     function enregistrerModification() {
 
         cartModifier = plants.find((cart) => cart.id === idCart);
@@ -436,7 +437,8 @@ modificationBtn.addEventListener('click', () => {
         quantityNewPlant.value = "";
         scientificName.value = "";
         wateringPlant.value = "";
-
+   modificationBtn.style.display = 'none';
+        enregistrerPlantBtn.style.display = 'block';
     }
     enregistrerModification()
 })
@@ -455,16 +457,58 @@ annuler.addEventListener('click', () => {
         quantityNewPlant.value = "";
         scientificName.value = "";
         wateringPlant.value = "";
-
+   modificationBtn.style.display = 'none';
+        enregistrerPlantBtn.style.display = 'block';
     }
     annulerModification()
 })
+
+//Rejex Rules
+const regexRules = {
+    name:/^[a-zA-ZÀ-ÿ\s'-]{2,60}$/,
+    price: /^(?!0+(?:\.0+)?$)\d+(?:\.\d{1,2})?$/,
+    quantity: /^\d+$/,
+    image: /^(https?:\/\/[^\s$.?#].[^\s]*)?$/i
+};
+
+const errname = document.getElementById('err-name');
+
+const errQuantity = document.getElementById("err-quantity");
+const errPrice = document.getElementById("err-price");
+const errImg = document.getElementById("err-img");
+
+function ValidateField(input, Regex, element) {
+    let value = input.value.trim();
+    let isValid = Regex.test(value)
+
+    if (!isValid) {
+        element.classList.remove("hidden");
+        input.classList.add("border-red-500");
+        return false;
+    }
+    else {
+        element.classList.add("hidden");
+        input.classList.remove("border-red-500");
+        return true;
+    }
+}
+
+function validateAll(){
+    const v1=ValidateField(newPlantName, regexRules.name,errname )
+    const v2=ValidateField(prixNewPlant,regexRules.price ,errPrice )
+    const v3=ValidateField(quantityNewPlant,regexRules.quantity ,errQuantity )
+    const v4=ValidateField(newPlantImg,regexRules.image,errImg)
+    
+    return v1&&v2&&v3&&v4
+}
+
 
 
 //l'Ajoute d'une plant
 
 enregistrerPlantBtn.addEventListener('click', () => {
-   
+    if(!validateAll())return;
+
     function AjouterPlant() {
 let objtPlant = {};
         objtPlant.category = newPlantCategorie.value;
@@ -498,8 +542,6 @@ let objtPlant = {};
     quantityGlobalDePlants()
      valeurTotal()
 })
-
-
 
 // ===KPI
 
@@ -547,14 +589,4 @@ totalValeur+=somme
      plantsValeur.textContent=totalValeur;
  }
  valeurTotal()
-
-
-
- function returnThreeMaxPrice(){
-   
-    let maxthree=[...plants].sort((a,b)=>b.price-a.price ).slice(0,3)
-    console.log(maxthree);
-  
-}
-returnThreeMaxPrice()
 

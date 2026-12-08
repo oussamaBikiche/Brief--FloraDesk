@@ -205,7 +205,10 @@
                         <p class="text-[12px] text-[#65766A]">Un nouveau départ dans votre pépinière.</p>
                     </span>
                     <label for="new-plant-name" class="font-bold text-[15px]">Nom de la plante *</label>
-                    <input id="new-plant-name" placeholder="Ex. Monstera deliciosa" class="w-full border border-gray-300 rounded px-2 py-1 ">
+                    <input id="new-plant-name" placeholder="Ex. Monstera deliciosa" class=" ">
+                    <p id="err-name"  class="text-red-600 text-xs mt-1 hidden">Entrer correct name.</p>
+        
+
                     <label for="scientificName" class="font-bold text-[15px]">scientificName *</label>
                     <input id="scientificName" placeholder="Ex. Jasminum officinale" class="w-full border border-gray-300 rounded px-2 py-1 ">
                     <label for="new-plant-categorie" class="font-bold text-[15px]">Catégorie *</label>
@@ -225,16 +228,22 @@
                     <div class=" flex flex-col sm:flex-row gap-2">
                         <span class="w-full sm:w-1/2">
                             <label for="quantity-new-plant" class="font-bold text-[15px]"> Quantité *</label>
-                            <input id="quantity-new-plant" type="number" placeholder="0" class="w-full border border-gray-300 rounded px-2 py-1 ">
+                            <input id="quantity-new-plant" type="number" placeholder="0">
+                            <p id="err-quantity" class="text-red-600 text-xs mt-1 hidden">Entier positif requis.</p>
+        
+
+
                         </span>
                         <span class="w-full sm:w-1/2">
                             <label for="prix-new-plant" class="font-bold text-[15px]">Prix unitaire (DH) *</label>
-                            <input id="prix-new-plant" placeholder="0.00" class="w-full border border-gray-300 rounded px-2 py-1 ">
-                        </span>
+                            <input id="prix-new-plant" placeholder="0.00">
+<p id="err-price"  class="text-red-600 text-xs mt-1 hidden">Entier positif requis.</p>
+        
                     </div>
 
                     <label for="new-plant-img" class="font-bold text-[15px]">URL image</label>
-                    <input id="new-plant-img" placeholder="https://exemple.com/plante.jpg" class="w-full border border-gray-300 rounded px-2 py-1 ">
+                    <input id="new-plant-img" placeholder="https://exemple.com/plante.jpg">
+<p id="err-img"  class="text-red-600 text-xs mt-1 hidden">URL Inccorect</p>
 
                     <div class="flex flex-col p-4 gap-2">
                         <button id="enregistrer-plant"
