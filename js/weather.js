@@ -1,25 +1,4 @@
-const url2="https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=en&format=json";
-async function fetchApi2(){
-try{
 
-  const response2=await fetch(url2);
-console.log(response2.status)
-
-if(!response2.ok){
-    throw new Error("Something is wrong")
-
-}
-const reponse=await response2.json();
-console.log(reponse);
-}
-catch(error){
-
-    console.error("Error " , error)
-}
-  
-
-}
-fetchApi2()
 
 
 async function fetchVille(){
@@ -144,21 +123,3 @@ getAdvise()
 
 
 
-// async function fetchApi(){
-
-// try{
-//  const response=await fetch(url)
-// console.log(response.status)
-
-//  if(!response.ok){
-   
-//     throw new Error(`Erreur HTTP : ${response.status}`);
-//  }
-// const Apiresponse=await response.json();
-// console.log(Apiresponse)
-// }
-// catch(error){
-//    console.error("Erreur API météo :", error);
-// }
-//    }
-// fetchApi()
