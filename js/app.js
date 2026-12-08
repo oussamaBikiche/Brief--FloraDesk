@@ -30,10 +30,11 @@ console.log(plants);
 function AfficherPlants(itemToDisplay) {
     const plantCart = document.getElementById('plant-cart');
     plantCart.innerHTML = "";
-
     itemToDisplay.forEach((plant) => {
+if(plant.quantity>5){
 
-        plantCart.innerHTML += `  
+
+  plantCart.innerHTML += `  
                         <div class="p-4 border-2 border-gray-200" data-id=${plant.id}>
                         <span  ><img class="h-40 w-40 rounded-xl" src=${plant.image}></span>
                         <p  class="">${plant.category}</p>
@@ -48,6 +49,30 @@ function AfficherPlants(itemToDisplay) {
                             <button class="delete text-[red] " data-id=${plant.id}> supprimer</button>
                         </span>
                     </div>`
+
+}
+
+//valeur critique
+else{
+
+ plantCart.innerHTML += `  
+                        <div class="p-4 border-2 border-[red]" data-id=${plant.id}>
+                        <span  ><img class="h-40 w-40 rounded-xl" src=${plant.image}></span>
+                        <p  class="">${plant.category}</p>
+                        <p  class="font-bold"> ${plant.name}</p>
+                        <p  class=""> ${plant.exposition}</p>
+                        <span class="flex flex-row gap-12">
+                            <p  class="font-bold"> ${plant.price}DH</p>
+                            <p  class=" font-bold"> ${plant.quantity}</p>
+                        </span>
+                        <span class="flex flex-row gap-2">
+                            <button class="modifier text-[green]" data-id=${plant.id}>modifier</button>
+                            <button class="delete text-[red] " data-id=${plant.id}> supprimer</button>
+                        </span>
+                    </div>`
+
+}
+      
 
     })
 
@@ -437,14 +462,11 @@ annuler.addEventListener('click', () => {
 
 
 //l'Ajoute d'une plant
-let objtPlant = {};
-let newId = null;
+
 enregistrerPlantBtn.addEventListener('click', () => {
-    let idnew = plants.length;
-    newId = "plt-" + idnew
-
+   
     function AjouterPlant() {
-
+let objtPlant = {};
         objtPlant.category = newPlantCategorie.value;
         objtPlant.exposition = newPlantExposition.value;
         objtPlant.id = crypto.randomUUID();
@@ -526,4 +548,3 @@ totalValeur+=somme
  }
  valeurTotal()
 
- 
