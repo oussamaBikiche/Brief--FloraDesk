@@ -548,3 +548,13 @@ totalValeur+=somme
  }
  valeurTotal()
 
+
+
+ function returnThreeMaxPrice(){
+   
+    let maxthree=[...plants].sort((a,b)=>b.price-a.price ).slice(0,3)
+    console.log(maxthree);
+  
+}
+returnThreeMaxPrice()
+
