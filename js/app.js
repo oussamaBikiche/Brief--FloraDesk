@@ -304,7 +304,7 @@ function Master() {
         const triParName = [...filtredPlants].sort((a, b) => a.name.localeCompare(b.name, "fr"))
         AfficherPlants(triParName)
     }
-    else if (trierPlantes.value === "AZ") {
+    else if (trierPlantes.value === "ZA") {
         const triParName = [...filtredPlants].sort((a, b) => b.name.localeCompare(a.name, 'fr'))
 
         AfficherPlants(triParName)
@@ -510,7 +510,7 @@ enregistrerPlantBtn.addEventListener('click', () => {
     if(!validateAll())return;
 
     function AjouterPlant() {
-let objtPlant = {};
+ let objtPlant = {};
         objtPlant.category = newPlantCategorie.value;
         objtPlant.exposition = newPlantExposition.value;
         objtPlant.id = crypto.randomUUID();
@@ -540,7 +540,7 @@ let objtPlant = {};
     AjouterPlant()
     NombreReferenceEnStock()
     quantityGlobalDePlants()
-     valeurTotal()
+    valeurTotal()
 })
 
 // ===KPI
@@ -583,7 +583,7 @@ let totalValeur=0;
     plants.forEach((plant)=>{
 somme=plant.price*plant.quantity;
 
-totalValeur+=somme
+ totalValeur+=somme
     })
     console.log(totalValeur)
      plantsValeur.textContent=totalValeur;

@@ -17,9 +17,9 @@ console.error("Error",error)
 }
 const ville=await fetchVille();
 console.log(ville)
+
+
 const selectInput=document.getElementById('select-input')
-
-
 function addCitiesInSelect(){
 selectInput.innerHTML="";
 ville.forEach((city)=>{
@@ -30,9 +30,10 @@ selectInput.innerHTML+=`<option value="${city.lat},${city.lng}">${city.city}</op
 
 }
  addCitiesInSelect()
+
+
 let lat=null;
 let lng=null;
-let temp=[];
 
 const temperature=document.getElementById('temperature');
 const wind=document.getElementById("wind-km");
